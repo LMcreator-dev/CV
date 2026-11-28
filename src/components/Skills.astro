@@ -7,12 +7,9 @@ interface Knowledge {
   level: 1 | 2 | 3 | 4;
   group:
     | "Sistemas, DevOps y Automatización"
-    | "HORUS / IA"
-    | "Técnica Industrial"
     | "Monitoring y Observabilidad"
-    | "Infraestructura, Redes y Seguridad"
-    | "Gestión y Comunicación"
-    | "Capacidades Profesionales";
+    | "Infraestructura y Redes"
+    | "Desarrollo";
   description: string;
 }
 
@@ -25,11 +22,8 @@ const { title, knowledge } = Astro.props;
 const groupOrder = [
   "Sistemas, DevOps y Automatización",
   "Monitoring y Observabilidad",
-  "Infraestructura, Redes y Seguridad",
-  "Gestión y Comunicación",
-  "Capacidades Profesionales",
-  "HORUS / IA",
-  "Técnica Industrial",
+  "Infraestructura y Redes",
+  "Desarrollo",
 ] as const;
 
 const groupedKnowledge = groupOrder
@@ -38,7 +32,7 @@ const groupedKnowledge = groupOrder
     devops: [
       "Sistemas, DevOps y Automatización",
       "Monitoring y Observabilidad",
-      "Infraestructura, Redes y Seguridad",
+      "Infraestructura y Redes",
     ].includes(group),
     items: knowledge
       .filter((item) => item.group === group)

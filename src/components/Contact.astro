@@ -5,12 +5,10 @@ import ContactItem from "./ui/ContactItem.astro";
 interface Props {
   title: string;
   email: string;
-  phone: string;
   linkedin: string;
 }
 
-const { title, email, phone, linkedin } = Astro.props;
-const hasPhone = Boolean(phone.trim());
+const { title, email, linkedin } = Astro.props;
 ---
 
 <section class="section contact" id="contact">
@@ -20,25 +18,21 @@ const hasPhone = Boolean(phone.trim());
         <p class="section-label">Contacto</p>
         <h2>{title}</h2>
         <p>
-          Abierto a conversaciones profesionales sobre automatización IT,
-          operación de sistemas, proyectos técnicos y entornos industriales.
+          Abierto a oportunidades en sistemas, observabilidad, automatización IT y DevOps.
         </p>
       </div>
 
       <div class="contact-list">
-        <ContactItem href={`mailto:${email}`} label="Email profesional" value={email} />
+        <ContactItem href={`mailto:${email}`} label="Correo electrónico" value={email} />
         <ContactItem href={linkedin} label="LinkedIn" value="Perfil y trayectoria" />
-        {hasPhone && (
-          <ContactItem href={`tel:${phone.replaceAll(" ", "")}`} label="Teléfono" value="Disponible bajo solicitud" />
-        )}
       </div>
 
       <div class="hero-actions contact-actions">
         <a class="button button-primary" href={`mailto:${email}`}>
-          Escribir por email
+          Escribir por email <span aria-hidden="true">↗</span>
         </a>
         <a class="button button-secondary" href={linkedin} target="_blank" rel="noopener noreferrer">
-          Ver LinkedIn
+          Ver LinkedIn <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
